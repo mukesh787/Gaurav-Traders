@@ -50,6 +50,7 @@ docs/
 | [Mobile-first rules](docs/mobile-first.md) | Layout, touch, forms and test devices |
 | [SEO](docs/seo.md) | URL rules, metadata, structured data, launch checklist |
 | [Figma screens](docs/figma.md) | The 8 prototype screens and what each calls |
+| [Product fields](docs/catalog-fields.md) | What to fill in for each product and where to find it |
 | [Decisions (ADRs)](docs/adr/) | Why things are the way they are |
 | [Dev log](docs/devlog/) | Day-by-day progress |
 

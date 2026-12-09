@@ -70,6 +70,7 @@ database that is already set up, so it can't create duplicates.
 | Storefront shows no products | Check the server is up: open http://localhost:3000/shop-api |
 | Price shown differs from the price entered | Check the channel has "prices include tax" on, and the variant has the right GST category |
 | Seed says "already set up" | Expected on an existing database. Delete `vendure.sqlite` first to start fresh |
+| Storefront types don't know a new field or query | Server running, then `cd apps/storefront && npx gql.tada generate output` |
 | `Host key verification failed` on push | Run `ssh -T git@github.com` once and accept GitHub's key |
 
 ## Security reminders

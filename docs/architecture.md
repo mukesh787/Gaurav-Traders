@@ -30,7 +30,8 @@ apps/server/
     index.ts              Starts the API server
     index-worker.ts       Starts the background worker
     migrations/           Database migrations (generated, committed)
-    plugins/              OUR CODE: one folder per feature (empty so far)
+    plugins/              OUR CODE: one folder per feature
+      catalog/            Product and variant custom fields (SEO, legal, HSN, MRP, size)
     seed/                 India setup for a fresh database: INR, GST rates, India zone (ADR 0004)
   static/email/templates  Email templates (order confirmation etc.)
 ```
@@ -39,7 +40,7 @@ apps/server/
 
 | Module | Built in / ours | Status |
 |---|---|---|
-| Catalog (products, variants, facets, stock) | Vendure | Available. Custom fields added in Step 2 |
+| Catalog (products, variants, facets, stock) | Vendure + our plugin `plugins/catalog` | Custom fields done ([ADR 0005](adr/0005-catalog-fields.md)) |
 | Orders (cart, checkout, order states) | Vendure | Available |
 | Order rules: max 10 per item (`OrderInterceptor`) | Our plugin `plugins/order-rules` | Step 4 |
 | Payments: Indian gateway `PaymentMethodHandler` | Our plugin `plugins/payments` | Step 6 (gateway not chosen) |

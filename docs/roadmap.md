@@ -23,8 +23,10 @@ From the [system design](design/ToolKart%20System%20Design.pdf), section 17. Upd
       GST 18 / 12 / 5 / 28 / 0% categories, via `npm run seed -w server` ([ADR 0004](adr/0004-currency-and-tax.md))
 - [x] Price check: ₹2,500 entered shows ₹2,500 at `/p/...`, with ₹381.36 GST inside
 - [ ] Confirm GST slabs and the rate per HSN code with an accountant (12% / 28% may be obsolete)
-- [ ] Custom fields: brand, warranty, HSN, country of origin, MRP, metaTitle, metaDescription
-      (plus manufacturer / importer / seller details, pack quantity, weight, dimensions)
+- [x] Product fields: SEO title/description, warranty, origin, manufacturer, importer, box contents,
+      HSN, MRP, model, pack/net quantity, weight, size ([ADR 0005](adr/0005-catalog-fields.md),
+      [field guide](catalog-fields.md)). Brand is a facet; seller details come in Step 9
+- [ ] Get from shop owner, one at a time: (1) product list + selling price, (2) supplier bills, (3) rough stock
 - [ ] Categories (collections) and facets (brand, voltage, …)
 - [ ] Enter the 50 real products; delete the placeholder Bosch drill
 
