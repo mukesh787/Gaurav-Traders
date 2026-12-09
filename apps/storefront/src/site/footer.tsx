@@ -4,6 +4,7 @@ import {getTopCollections} from '@/features/collections/data';
 import Image from "next/image";
 import {NavigationLink} from '@/site/navigation/navigation-link';
 import {getTranslations} from 'next-intl/server';
+import {collectionPath} from '@/config/routes';
 
 
 const COPYRIGHT_YEAR = 2026;
@@ -51,7 +52,7 @@ export async function Footer() {
                             {collections.map((collection) => (
                                 <li key={collection.id}>
                                     <NavigationLink
-                                        href={`/collection/${collection.slug}`}
+                                        href={collectionPath(collection.slug)}
                                         className="hover:text-foreground transition-colors"
                                     >
                                         {collection.name}

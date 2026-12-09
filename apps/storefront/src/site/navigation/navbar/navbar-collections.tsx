@@ -7,6 +7,7 @@ import {
     NavigationMenuItem,
 } from '@/components/ui/navigation-menu';
 import {NavbarLink} from '@/site/navigation/navbar/navbar-link';
+import {collectionPath} from '@/config/routes';
 
 export async function NavbarCollections() {
     "use cache";
@@ -22,7 +23,7 @@ export async function NavbarCollections() {
             <NavigationMenuList>
                 {collections.map((collection) => (
                     <NavigationMenuItem key={collection.slug}>
-                        <NavbarLink href={`/collection/${collection.slug}`}>
+                        <NavbarLink href={collectionPath(collection.slug)}>
                             {collection.name}
                         </NavbarLink>
                     </NavigationMenuItem>

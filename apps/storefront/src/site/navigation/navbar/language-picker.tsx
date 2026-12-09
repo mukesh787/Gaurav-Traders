@@ -21,6 +21,9 @@ export function LanguagePicker() {
         router.replace(pathname, {locale: newLocale});
     };
 
+    // Hidden while the site has only one language (docs/adr/0003-urls.md).
+    if (routing.locales.length < 2) return null;
+
     return (
         <DropdownMenu>
             <DropdownMenuTrigger render={<Button variant="ghost" size="sm" className="gap-1.5" />}>

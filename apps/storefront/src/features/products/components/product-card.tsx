@@ -5,6 +5,7 @@ import {Price} from '@/features/pricing/price';
 import {Suspense} from "react";
 import { Link } from '@/platform/i18n/navigation';
 import {useTranslations} from 'next-intl';
+import {productPath} from '@/config/routes';
 
 interface ProductCardProps {
     product: FragmentOf<typeof ProductCardFragment>;
@@ -17,7 +18,7 @@ export function ProductCard({product: productProp, preload}: ProductCardProps) {
 
     return (
         <Link
-            href={`/product/${product.slug}`}
+            href={productPath(product.slug)}
             className="group block bg-card rounded-xl overflow-hidden border border-border hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
         >
             <div className="aspect-square relative bg-muted overflow-hidden">

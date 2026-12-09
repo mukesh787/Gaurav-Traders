@@ -12,6 +12,7 @@ import {Navbar} from '@/site/navigation/navbar';
 import {Footer} from "@/site/footer";
 import {ThemeProvider} from "@/site/providers/theme-provider";
 import {SITE_NAME, SITE_URL} from "@/config/metadata";
+import {localizedPath} from '@/config/routes';
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -60,7 +61,7 @@ export async function generateMetadata(): Promise<Metadata> {
         },
         alternates: {
             languages: Object.fromEntries(
-                routing.locales.map((l) => [l, `/${l}`])
+                routing.locales.map((l) => [l, localizedPath(l, '/')])
             ),
         },
     };

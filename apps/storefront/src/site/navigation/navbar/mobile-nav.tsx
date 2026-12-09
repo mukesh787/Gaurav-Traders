@@ -14,6 +14,7 @@ import {
     SheetClose,
 } from '@/components/ui/sheet';
 import {useTranslations} from 'next-intl';
+import {collectionPath} from '@/config/routes';
 
 interface Collection {
     id: string;
@@ -95,7 +96,7 @@ export function MobileNav({collections}: MobileNavProps) {
                                         key={collection.slug}
                                         render={
                                             <Link
-                                                href={`/collection/${collection.slug}`}
+                                                href={collectionPath(collection.slug)}
                                                 className="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-md hover:bg-accent transition-colors"
                                             />
                                         }

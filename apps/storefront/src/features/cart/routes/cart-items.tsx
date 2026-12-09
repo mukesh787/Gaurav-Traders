@@ -5,6 +5,7 @@ import {Minus, Plus, X} from 'lucide-react';
 import {Price} from '@/features/pricing/price';
 import {removeFromCart, adjustQuantity} from './actions';
 import {getTranslations} from 'next-intl/server';
+import {productPath} from '@/config/routes';
 
 type ActiveOrder = {
     id: string;
@@ -54,7 +55,7 @@ export async function CartItems({activeOrder}: { activeOrder: ActiveOrder | null
                 >
                     {line.productVariant.product.featuredAsset && (
                         <Link
-                            href={`/product/${line.productVariant.product.slug}`}
+                            href={productPath(line.productVariant.product.slug)}
                             className="flex-shrink-0"
                         >
                             <Image
@@ -69,7 +70,7 @@ export async function CartItems({activeOrder}: { activeOrder: ActiveOrder | null
 
                     <div className="flex-grow min-w-0">
                         <Link
-                            href={`/product/${line.productVariant.product.slug}`}
+                            href={productPath(line.productVariant.product.slug)}
                             className="font-semibold hover:underline block"
                         >
                             {line.productVariant.product.name}

@@ -34,6 +34,7 @@ import {getTranslations} from 'next-intl/server';
 import {toOgLocale} from '@/platform/i18n/locale-utils';
 import {getActiveCurrencyCode} from '@/features/currency/currency-server';
 import {getRouteLocale} from '@/platform/i18n/server';
+import {collectionPath, localizedPath, productPath} from '@/config/routes';
 
 async function getProductData(slug: string, currencyCode: string) {
     'use cache';
@@ -48,7 +49,7 @@ async function getProductData(slug: string, currencyCode: string) {
 
 export async function generateMetadata({
     params,
-}: PageProps<'/[locale]/product/[slug]'>): Promise<Metadata> {
+}: PageProps<'/[locale]/p/[slug]'>): Promise<Metadata> {
     const { slug } = await params;
     const locale = await getRouteLocale();
     const currencyCode = await getActiveCurrencyCode();
@@ -67,15 +68,15 @@ export async function generateMetadata({
     const fallbackDescription = t('shopProductAt', {name: product.name, siteName: SITE_NAME});
     const ogImage = product.assets?.[0]?.preview;
     const ogLocale = toOgLocale(locale);
-    const productPath = `/product/${product.slug}`;
+    const path = productPath(product.slug);
 
     return {
         title: product.name,
         description: description || fallbackDescription,
         alternates: {
-            canonical: buildCanonicalUrl(`/${locale}${productPath}`),
+            canonical: buildCanonicalUrl(localizedPath(locale, path)),
             languages: Object.fromEntries(
-                routing.locales.map((l) => [l, buildCanonicalUrl(`/${l}${productPath}`)])
+                routing.locales.map((l) => [l, buildCanonicalUrl(localizedPath(l, path))])
             ),
         },
         openGraph: {
@@ -83,7 +84,7 @@ export async function generateMetadata({
             description: description || fallbackDescription,
             type: 'website',
             locale: ogLocale,
-            url: buildCanonicalUrl(`/${locale}${productPath}`),
+            url: buildCanonicalUrl(localizedPath(locale, path)),
             images: buildOgImages(ogImage, product.name),
         },
         twitter: {
@@ -98,7 +99,7 @@ export async function generateMetadata({
 export default async function ProductDetailPage({
     params,
     searchParams,
-}: PageProps<'/[locale]/product/[slug]'>) {
+}: PageProps<'/[locale]/p/[slug]'>) {
     const { slug } = await params;
     const searchParamsResolved = await searchParams;
     const locale = await getRouteLocale();
@@ -133,7 +134,7 @@ export default async function ProductDetailPage({
                             <>
                                 <BreadcrumbSeparator />
                                 <BreadcrumbItem>
-                                    <BreadcrumbLink render={<Link href={`/collection/${primaryCollection.slug}`} />}>
+                                    <BreadcrumbLink render={<Link href={collectionPath(primaryCollection.slug)} />}>
                                         {primaryCollection.name}
                                     </BreadcrumbLink>
                                 </BreadcrumbItem>

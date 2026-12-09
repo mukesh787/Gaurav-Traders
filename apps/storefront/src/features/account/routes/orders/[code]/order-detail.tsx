@@ -14,6 +14,7 @@ import {formatDate} from '@/platform/i18n/format';
 import {useLocale, useTranslations} from 'next-intl';
 import type {ResultOf} from '@/platform/vendure/graphql';
 import type {GetOrderDetailQuery} from '@/features/account/graphql';
+import {productPath} from '@/config/routes';
 
 type OrderByCode = NonNullable<ResultOf<typeof GetOrderDetailQuery>['orderByCode']>;
 type OrderLineItem = OrderByCode['lines'][number];
@@ -75,7 +76,7 @@ export function OrderDetail({orderPromise}: OrderDetailProps) {
                                         </div>
                                         <div className="flex-1">
                                             <Link
-                                                href={`/product/${line.productVariant.product.slug}`}
+                                                href={productPath(line.productVariant.product.slug)}
                                                 className="font-medium hover:underline"
                                             >
                                                 {line.productVariant.product.name}
