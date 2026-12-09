@@ -31,8 +31,14 @@ cp apps/storefront/.env.example apps/storefront/.env.local
 | `apps/server/.env` | `APP_ENV=dev`, `VENDURE_SERVER_PORT=3000`, `COOKIE_SECRET` (long random string), `SUPERADMIN_USERNAME`, `SUPERADMIN_PASSWORD`, `CORS_ORIGINS` (empty in dev) |
 | `apps/storefront/.env.local` | `VENDURE_SHOP_API_URL` (http://localhost:3000/shop-api), `VENDURE_CHANNEL_TOKEN`, `NEXT_PUBLIC_SITE_URL` (http://localhost:3001), `REVALIDATION_SECRET` |
 
-The SQLite database (`apps/server/vendure.sqlite`) is not in Git either. It is created on
-the first server start, from the migrations in `apps/server/src/migrations/`.
+The SQLite database (`apps/server/vendure.sqlite`) is not in Git either. Create it with the
+India setup (INR, GST-inclusive prices, India zone, GST tax categories):
+
+```bash
+npm run seed -w server
+```
+
+The database starts empty: no products, categories or facets. See [ADR 0004](adr/0004-currency-and-tax.md).
 
 ## Run
 
@@ -52,8 +58,9 @@ npm run build
 
 ## Reset the local database
 
-Stop the servers, delete `apps/server/vendure.sqlite`, and start again. All products and
-orders entered locally are lost.
+Stop the servers, delete `apps/server/vendure.sqlite`, run `npm run seed -w server`, and
+start again. All products and orders entered locally are lost. The seed refuses to run on a
+database that is already set up, so it can't create duplicates.
 
 ## Troubleshooting
 
@@ -61,7 +68,8 @@ orders entered locally are lost.
 |---|---|
 | `EADDRINUSE :3000` or `:3001` | Another dev server is still running: `lsof -i :3000`, then stop it |
 | Storefront shows no products | Check the server is up: open http://localhost:3000/shop-api |
-| Prices look 20% higher than entered | The demo channel adds European tax. Fixed when the India channel is set up in Step 2 |
+| Price shown differs from the price entered | Check the channel has "prices include tax" on, and the variant has the right GST category |
+| Seed says "already set up" | Expected on an existing database. Delete `vendure.sqlite` first to start fresh |
 | `Host key verification failed` on push | Run `ssh -T git@github.com` once and accept GitHub's key |
 
 ## Security reminders

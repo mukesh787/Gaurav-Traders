@@ -31,6 +31,7 @@ apps/server/
     index-worker.ts       Starts the background worker
     migrations/           Database migrations (generated, committed)
     plugins/              OUR CODE: one folder per feature (empty so far)
+    seed/                 India setup for a fresh database: INR, GST rates, India zone (ADR 0004)
   static/email/templates  Email templates (order confirmation etc.)
 ```
 
@@ -43,7 +44,7 @@ apps/server/
 | Order rules: max 10 per item (`OrderInterceptor`) | Our plugin `plugins/order-rules` | Step 4 |
 | Payments: Indian gateway `PaymentMethodHandler` | Our plugin `plugins/payments` | Step 6 (gateway not chosen) |
 | Delivery: pincode zones, `deliveryEstimate` query | Our plugin `plugins/delivery` | Step 8 |
-| Tax and invoices: GST zones, invoice PDF | Config + plugin `plugins/invoices` | Steps 2 and 9 |
+| Tax and invoices: GST zones, invoice PDF | Seed + plugin `plugins/invoices` | India zone and GST categories done ([ADR 0004](adr/0004-currency-and-tax.md)); invoices Step 9 |
 
 ### Module rules
 
@@ -66,7 +67,8 @@ The Vendure Next.js starter is already organised by feature, as the design asks:
 
 ```
 apps/storefront/src/
-  app/[locale]/           Routes: product/, collection/, cart/, checkout/, account/, search/ …
+  app/[locale]/           Routes: p/ (product), c/ (category), cart/, checkout/, account/, search/ …
+                          [locale] is hidden for English ('as-needed'), so URLs are /p/<slug>
   app/api/revalidate/     Endpoint to refresh cached pages when products change
   features/<feature>/     products, collections, cart, checkout, search, account, orders,
                           pricing, currency, authentication; each has components/ routes/ messages/
@@ -88,7 +90,8 @@ same feature grouping." So:
 | `features/cart/api/order.api.ts` | `features/cart/` | Check what exists before adding `orderApi` in Step 4 |
 | `features/delivery/` | does not exist yet | Added in Step 8 |
 | `lib/seo.ts`, `lib/structured-data.ts` | does not exist yet | Added in Step 3 |
-| Routes `/p/[slug]`, `/c/[slug]` | `/[locale]/product/[slug]`, `/[locale]/collection/[slug]` | **Open decision**, see [seo.md](seo.md#open-decision-url-shape) |
+| Routes `/p/[slug]`, `/c/[slug]` | `app/[locale]/p/[slug]`, `app/[locale]/c/[slug]` | Renamed to match the design ([ADR 0003](adr/0003-urls.md)); English has no `/en` prefix |
+| (no equivalent) | `config/routes.ts` | `productPath()`, `collectionPath()`, `localizedPath()`: the only place public URLs are built |
 
 ### View-layer rules
 

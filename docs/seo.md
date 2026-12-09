@@ -31,19 +31,13 @@ and product data are hard to change later.
 | Cart, checkout, account | `/cart`, `/checkout/*`, `/account/*` | `noindex` and blocked in robots.txt |
 | Changed slug | old URL | Permanent (301) redirect to the new URL; never a broken link |
 
-### Open decision: URL shape
+### Decided: URL shape
 
-The scaffolded storefront uses `/en/product/<slug>` and `/en/collection/<slug>` (with a
-language prefix), not `/p/<slug>` and `/c/<slug>`. This must be settled **before real
-products go live** (Step 2), because changing URLs later needs redirects for everything.
-Options:
-
-1. **Follow the design:** rename routes to `/p/` and `/c/`, and drop the `/en` prefix
-   (English-only site, or the default language without a prefix).
-2. **Keep the scaffold:** `/en/product/...`. Easier upgrades of the starter, longer URLs.
-
-Recommendation: option 1, keeping Hindi or other languages possible later as a prefix on
-non-default languages. Record the choice as ADR 0003.
+Option A from the design, recorded in [ADR 0003](adr/0003-urls.md): `/p/<slug>` and
+`/c/<slug>`, English without a language prefix (next-intl `localePrefix: 'as-needed'`, so a
+later Hindi version gets `/hi/...` without changing English URLs). Old starter URLs
+(`/en/product/...` etc.) return a 301 to the new ones. All links are built with
+`productPath()` / `collectionPath()` from `apps/storefront/src/config/routes.ts`.
 
 ## Every product page must have
 
@@ -93,6 +87,8 @@ export async function generateMetadata({ params }) {
 ```
 
 Check the `generateMetadata` signature against the installed Next.js version in Step 3.
+The starter's product and category pages already set canonical, `hreflang` and Open Graph
+URLs (now using `localizedPath()`); Step 3 adds JSON-LD, sitemap and robots, which don't exist yet.
 The scaffold already has `app/api/revalidate/`, which can refresh cached product pages
 when staff change a product.
 

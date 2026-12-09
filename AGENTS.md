@@ -42,3 +42,5 @@ This project was generated with `@vendure/create`.
 - The storefront sends IDs and quantities only; always display totals returned by Vendure.
 - Storefront work is mobile-first (`docs/mobile-first.md`) and SEO-aware (`docs/seo.md`).
 - Record important decisions as a new ADR in `docs/adr/` and log each working day in `docs/devlog/YYYY-MM-DD.md`.
+- Build product and category URLs only with `productPath()` / `collectionPath()` from `apps/storefront/src/config/routes.ts` (`/p/<slug>`, `/c/<slug>`, no `/en` prefix; ADR 0003).
+- Prices are INR and GST-inclusive; every variant needs the right GST tax category (ADR 0004). A fresh database is set up with `npm run seed -w server`.
